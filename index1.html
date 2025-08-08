@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Health Tracker with AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body 
+    { 
+        font-family: 'Poppins', sans-serif; 
+        background: #f4f9f9; 
+        margin:0; 
+        padding:0; 
+        color:#333; 
+    }
+    header 
+    {
+        background: #6c63ff;
+        color: white;
+        text-align: center; 
+        padding: 2rem; 
+    }
+    section 
+    { 
+        max-width: 600px;
+        margin: 2rem auto;
+        background: white; 
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+    }
+    label
+    {
+        display: block; 
+        margin-bottom: 1rem;
+     }
+    input, textarea
+    { 
+        width: 100%; 
+        padding: 0.5rem; 
+        margin-top: 0.5rem; 
+    }
+    button 
+    { 
+        background: #6c63ff; 
+        color: white;
+        border: none; 
+        padding: 0.8rem 2rem; 
+        font-size: 1rem; 
+        border-radius: 8px;
+        cursor: pointer; 
+    }
+    button:hover 
+    { 
+        background: #5548c8; 
+    }
+    #alerts, #aiPrediction, #aiSymptomResult 
+    { 
+        margin-top: 1rem;
+        font-weight: 500;
+    }
+    footer
+    { 
+        text-align: center; 
+        padding: 1rem; 
+        background: #e0e0e0; 
+        margin-top: 2rem; 
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Smart Health App</h1>
+    <p>Track your BP & Sugar | Get AI-based health insights</p>
+  </header>
+
+  <section>
+    <h2>Track Your BP & Sugar</h2>
+    <form id="healthForm">
+      <label>Blood Pressure (Systolic):
+        <input type="number" id="bp" required placeholder="e.g. 120"/>
+      </label>
+      <label>Sugar Level (Fasting mg/dL):
+        <input type="number" id="sugar" required placeholder="e.g. 90"/>
+      </label>
+      <button type="submit">Get AI Health Risk</button>
+    </form>
+    <div id="alerts"></div>
+    <div id="aiPrediction"></div>
+  </section>
+
+  <section>
+    <h2>AI Symptom Classifier</h2>
+    <label>Describe your symptom:</label>
+    <textarea id="symptomInput" rows="3" placeholder="e.g. I have chest pain and sweating"></textarea>
+    <button onclick="classifySymptom()">Classify Symptom with AI</button>
+    <div id="aiSymptomResult"></div>
+  </section>
+
+  <footer>
+    &copy; 2025 Smart Health App | Project Demo
+  </footer>
+
+  <script>
+    document.getElementById('healthForm').addEventListener('submit', function(e)
+     {
+      e.preventDefault();
+      const bp = parseInt(document.getElementById('bp').value);
+      const sugar = parseInt(document.getElementById('sugar').value);
+
+      let messages = [];
+      if(bp > 130)
+        messages.push("⚠️ High BP. Reduce salt & stress.");
+      else if(bp < 90) 
+        messages.push("⚠️ Low BP. Stay hydrated.");
+      else 
+        messages.push("✅ BP normal.");
+
+      if(sugar > 110)
+        messages.push("⚠️ High sugar. Avoid sweets.");
+      else if(sugar < 70) 
+        messages.push("⚠️ Low sugar. Eat a snack.");
+      else 
+        messages.push("✅ Sugar normal.");
+
+      let riskScore = (0.5 * (bp - 120) + 0.8 * (sugar - 90)) / 2 + 10;
+      if (riskScore < 0)
+        riskScore = 0;
+      if (riskScore > 100) 
+        riskScore = 100;
+      riskScore = riskScore.toFixed(1);
+
+      document.getElementById('alerts').innerHTML = messages.map(m => `<p>${m}</p>`).join('');
+      document.getElementById('aiPrediction').innerHTML = `🤖 <strong>AI Risk Estimate:</strong> ${riskScore}%. 
+        ${riskScore > 50 ? 'Please consult your doctor.' : 'Keep up the healthy lifestyle!'}`;
+    });
+
+    function classifySymptom() {
+      const text = document.getElementById('symptomInput').value.toLowerCase();
+      let category = "General";
+      if (text.includes("heart attack") || text.includes("chest pain") || text.includes("breathless")) {
+        category = "Emergency";
+      }
+      document.getElementById('aiSymptomResult').innerHTML = `🤖 <strong>AI Classification:</strong> 
+      Your symptom is classified as <span style="color:#6c63ff;">${category}</span>.`;
+    }
+  </script>
+</body>
+</html>
